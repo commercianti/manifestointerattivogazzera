@@ -1,5 +1,16 @@
 <!DOCTYPE html>
 <html lang="it">
+
+<!--
+================================================================================
+INTESTAZIONE E CONFIGURAZIONE DELLA PAGINA (HEAD, META E STILI CSS)
+================================================================================
+IMPOSTA LA LINGUA ITALIANA, IL SET DI CARATTERI UTF-8, L'ADATTAMENTO AGLI
+SCHERMI MOBILE E I COLORI DEL TEMA (ANCHE IN MODALITA SCURA). DEFINISCE LA BARRA
+SUPERIORE ROSSA FISSA, IL CONTENITORE DEL MANIFESTO, I RIQUADRI CLICCABILI
+SUI CODICI QR, LE ETICHETTE DI TESTO E L'ANIMAZIONE QUANDO SI PREME MOSTRA I QR.
+================================================================================
+-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +19,6 @@
 <style>
   :root {
     --bg: #f3ece4;
-    --card: #ffffff;
     --ink: #2b1a1a;
     --red: #b5202f;
     --green: #1f6b2e;
@@ -16,17 +26,16 @@
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #1d1514;
-      --card: #2a1f1e;
       --ink: #f3e9e4;
     }
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; scroll-behavior: smooth; }
+  html, body { margin: 0; }
   body {
     background: var(--bg);
     color: var(--ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    padding-bottom: env(safe-area-inset-bottom, 20px);
+    padding-bottom: env(safe-area-inset-bottom, 0);
   }
 
   /* Barra superiore */
@@ -44,11 +53,6 @@
     font-size: 14px;
     box-shadow: 0 2px 10px rgba(0,0,0,.25);
   }
-  .bar-actions {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
-  }
   .btn {
     font: inherit;
     font-weight: 600;
@@ -58,7 +62,6 @@
     border-radius: 999px;
     padding: 6px 12px;
     cursor: pointer;
-    text-decoration: none;
     white-space: nowrap;
     transition: background .15s, color .15s;
   }
@@ -135,41 +138,6 @@
   .hs.align-right::after { left: auto; right: 0; transform: none; }
   .hs.align-left::after { left: 0; transform: none; }
 
-  /* Sezione elenco link in basso per accessibilità mobile */
-  .links-list {
-    max-width: 900px;
-    margin: 24px auto;
-    padding: 0 16px;
-  }
-  .links-list h2 {
-    font-size: 18px;
-    margin: 0 0 12px;
-    color: var(--red);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 10px;
-  }
-  .card-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--card);
-    color: var(--ink);
-    text-decoration: none;
-    padding: 14px 16px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 15px;
-    border-left: 5px solid var(--green);
-    box-shadow: 0 2px 6px rgba(0,0,0,.08);
-  }
-  .card-link span:last-child {
-    color: var(--green);
-    font-size: 18px;
-  }
-
   @media (max-width: 600px) {
     .bar { font-size: 13px; padding: 8px 10px; }
     .btn { padding: 5px 10px; font-size: 12px; }
@@ -179,89 +147,114 @@
 </head>
 <body>
 
+<!--
+================================================================================
+BARRA SUPERIORE DI CONTROLLO (BARRA ROSSA IN ALTO)
+================================================================================
+MOSTRA L'AVVISO DI TOCCARE UN QR SUL MANIFESTO E IL PULSANTE CHE ATTIVA O
+DISATTIVA L'EVIDENZIAZIONE VISIVA DI TUTTI I CODICI QR PRESENTI SULLE IMMAGINI.
+================================================================================
+-->
 <div class="bar">
   <span>Tocca un QR sul manifesto</span>
-  <div class="bar-actions">
-    <button id="t" class="btn" type="button" aria-pressed="false">Mostra i QR</button>
-    <a href="#tutti-i-link" class="btn">Elenco link</a>
-  </div>
+  <button id="t" class="btn" type="button" aria-pressed="false">Mostra i QR</button>
 </div>
 
+<!--
+================================================================================
+CONTENITORE PRINCIPALE DEL MANIFESTO (MAIN WRAP)
+================================================================================
+RACCHIUDE LE DUE PAGINE DEL MANIFESTO IN ORDINE VERTICALE PER MANTENERE
+ALLINEATE LE IMMAGINI E I RELATIVI COLLEGAMENTI INTERATTIVI.
+================================================================================
+-->
 <main class="wrap" id="w">
-  <!-- PAGINA 1 -->
+
+  <!--
+  ==============================================================================
+  PAGINA 1 DEL MANIFESTO E RELATIVI CODICI QR
+  ==============================================================================
+  CARICA L'IMMAGINE DI PAGINA 1 E POSIZIONA QUATTRO AREE CLICCABILI SOPRA I
+  CODICI QR PER APRIRE LE FAVOLE DI ASSO, PUBBLICARE UNA FAVOLA, APRIRE LA
+  WEBAPP GAZZERA VIVA E PARTECIPARE AL CONCORSO FOTOGRAFICO.
+  ==============================================================================
+  -->
   <div class="page">
     <img src="manifesto-1.jpg" alt="Magico Natale Gazzera 2026, pagina 1">
-    
-    <a class="hs align-left" 
-       href="https://commercianti.github.io/favolanataleasso/" 
-       target="_blank" rel="noopener" 
-       aria-label="Le favole di Asso (My Biblio)" 
-       data-label="Le favole di Asso" 
+
+    <a class="hs align-left"
+       href="https://commercianti.github.io/favolanataleasso/"
+       target="_blank" rel="noopener"
+       aria-label="Le favole di Asso (My Biblio)"
+       data-label="Le favole di Asso"
        style="left:21.57%; top:59.90%; width:9.34%; height:6.35%;"></a>
 
-    <a class="hs align-left" 
-       href="https://padlet.com/mybibliogazzera/asso_crea_favola" 
-       target="_blank" rel="noopener" 
-       aria-label="Pubblica la tua favola" 
-       data-label="Pubblica la tua favola" 
+    <a class="hs align-left"
+       href="https://padlet.com/mybibliogazzera/asso_crea_favola"
+       target="_blank" rel="noopener"
+       aria-label="Pubblica la tua favola"
+       data-label="Pubblica la tua favola"
        style="left:22.49%; top:70.25%; width:9.90%; height:6.50%;"></a>
 
-    <a class="hs" 
-       href="https://gazzeraviva.vercel.app" 
-       target="_blank" rel="noopener" 
-       aria-label="Webapp Gazzera Viva" 
-       data-label="Webapp Gazzera Viva" 
+    <a class="hs"
+       href="https://gazzeraviva.vercel.app"
+       target="_blank" rel="noopener"
+       aria-label="Webapp Gazzera Viva"
+       data-label="Webapp Gazzera Viva"
        style="left:55.59%; top:62.70%; width:8.91%; height:6.30%;"></a>
 
-    <a class="hs align-right" 
-       href="https://padlet.com/mybibliogazzera/concorso-fotografico-s025qau5g6kvwgdgr993" 
-       target="_blank" rel="noopener" 
-       aria-label="Concorso fotografico" 
-       data-label="Concorso fotografico" 
+    <a class="hs align-right"
+       href="https://padlet.com/mybibliogazzera/concorso-fotografico-s025qau5g6kvwgdgr993"
+       target="_blank" rel="noopener"
+       aria-label="Concorso fotografico"
+       data-label="Concorso fotografico"
        style="left:86.14%; top:62.60%; width:9.19%; height:6.40%;"></a>
   </div>
 
-  <!-- PAGINA 2 -->
+  <!--
+  ==============================================================================
+  PAGINA 2 DEL MANIFESTO E RELATIVI CODICI QR
+  ==============================================================================
+  CARICA L'IMMAGINE DI PAGINA 2 E POSIZIONA TRE AREE CLICCABILI SOPRA I
+  CODICI QR PER APRIRE IL PRESEPE 3D DELLA VILLA POZZI, CREARE LA MASCOTTE
+  CON IL KIT REGALO E PRENOTARE I LABORATORI DI NATALE SU WHATSAPP.
+  ==============================================================================
+  -->
   <div class="page">
     <img src="manifesto-2.jpg" alt="Magico Natale Gazzera 2026, pagina 2">
-    
-    <a class="hs align-right" 
-       href="https://magiconatale.vercel.app/" 
-       target="_blank" rel="noopener" 
-       aria-label="Il presepe 3D della Villa Pozzi" 
-       data-label="Presepe 3D Villa Pozzi" 
+
+    <a class="hs align-right"
+       href="https://magiconatale.vercel.app/"
+       target="_blank" rel="noopener"
+       aria-label="Il presepe 3D della Villa Pozzi"
+       data-label="Presepe 3D Villa Pozzi"
        style="left:84.16%; top:5.10%; width:8.91%; height:6.20%;"></a>
 
-    <a class="hs align-right" 
-       href="https://commercianti.github.io/kitasso/" 
-       target="_blank" rel="noopener" 
-       aria-label="Kit regalo: crea la tua mascotte" 
-       data-label="Crea la tua mascotte" 
+    <a class="hs align-right"
+       href="https://commercianti.github.io/kitasso/"
+       target="_blank" rel="noopener"
+       aria-label="Kit regalo: crea la tua mascotte"
+       data-label="Crea la tua mascotte"
        style="left:84.16%; top:28.40%; width:9.26%; height:6.55%;"></a>
 
-    <a class="hs align-right" 
-       href="https://wa.me/393518731413?text=Buongiorno%20vorrei%20prenotare%20i%20laboratori%20di%20Natale" 
-       target="_blank" rel="noopener" 
-       aria-label="Prenota i laboratori di Natale" 
-       data-label="Prenota laboratori" 
+    <a class="hs align-right"
+       href="https://wa.me/393518731413?text=Buongiorno%20vorrei%20prenotare%20i%20laboratori%20di%20Natale"
+       target="_blank" rel="noopener"
+       aria-label="Prenota i laboratori di Natale"
+       data-label="Prenota laboratori"
        style="left:82.74%; top:66.10%; width:8.20%; height:5.80%;"></a>
   </div>
 </main>
 
-<!-- ELENCO TESTUALE RAPIDO -->
-<section class="links-list" id="tutti-i-link">
-  <h2>Tutti i collegamenti diretti</h2>
-  <div class="grid">
-    <a class="card-link" href="https://commercianti.github.io/favolanataleasso/" target="_blank" rel="noopener"><span>Le favole di Asso (My Biblio)</span><span>&rarr;</span></a>
-    <a class="card-link" href="https://padlet.com/mybibliogazzera/asso_crea_favola" target="_blank" rel="noopener"><span>Pubblica la tua favola</span><span>&rarr;</span></a>
-    <a class="card-link" href="https://gazzeraviva.vercel.app" target="_blank" rel="noopener"><span>Webapp Gazzera Viva</span><span>&rarr;</span></a>
-    <a class="card-link" href="https://padlet.com/mybibliogazzera/concorso-fotografico-s025qau5g6kvwgdgr993" target="_blank" rel="noopener"><span>Concorso fotografico</span><span>&rarr;</span></a>
-    <a class="card-link" href="https://magiconatale.vercel.app/" target="_blank" rel="noopener"><span>Il presepe 3D della Villa Pozzi</span><span>&rarr;</span></a>
-    <a class="card-link" href="https://commercianti.github.io/kitasso/" target="_blank" rel="noopener"><span>Kit regalo: crea la tua mascotte</span><span>&rarr;</span></a>
-    <a class="card-link" href="https://wa.me/393518731413?text=Buongiorno%20vorrei%20prenotare%20i%20laboratori%20di%20Natale" target="_blank" rel="noopener"><span>Prenota i laboratori (WhatsApp)</span><span>&rarr;</span></a>
-  </div>
-</section>
-
+<!--
+================================================================================
+SCRIPT JAVASCRIPT PER MOSTRARE O NASCONDERE I QR
+================================================================================
+INTERCETTA IL CLIC SUL PULSANTE IN ALTO, AGGIUNGE O RIMUOVE LA CLASSE SHOW
+SUL MANIFESTO, AGGIORNA LO STATO ACCESSIBILE DEL PULSANTE E CAMBIA LA
+SCRITTA TRA MOSTRA I QR E NASCONDI I QR.
+================================================================================
+-->
 <script>
   const btn = document.getElementById("t");
   const wrap = document.getElementById("w");
