@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magico Natale Gazzera 2026</title>
+<meta name="claude:search" content="Manifesto interattivo del Magico Natale Gazzera 2026 di A.C.A.G. Toccando i codici QR si aprono i link: webapp Gazzera Viva, favole di Asso, concorso fotografico, presepe 3D, kit mascotte e prenotazione laboratori.">
+<style>
+:root{--bg:#f3ece4;--ink:#2b1a1a;--red:#b5202f;--green:#1f6b2e}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1514;--ink:#f3e9e4}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--red);color:#fff;font-size:15px}
+.bar button{font:inherit;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:#fff;color:var(--red)}
+.wrap{max-width:900px;margin:0 auto}
+.page{position:relative;line-height:0}
+.page img{width:100%;height:auto;display:block}
+.hs{position:absolute;display:block;border-radius:8px;outline-offset:2px}
+.hs:hover,.hs:focus-visible{outline:3px solid var(--green);background:rgba(31,107,46,.12)}
+.hs::after{content:attr(data-label);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:var(--green);color:#fff;font:600 13px/1.3 system-ui,sans-serif;padding:5px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.hs:hover::after,.hs:focus-visible::after,.show .hs::after{opacity:1}
+.show .hs{outline:3px solid var(--green);background:rgba(31,107,46,.15)}
+.hs:nth-of-type(odd)::after{left:auto;right:0;transform:none}
+@media (max-width:600px){.hs::after{display:none}.bar{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="bar"><span>Tocca un codice QR per aprire il link</span><button id="t" type="button" aria-pressed="false">Mostra i QR</button></div>
+<main class="wrap" id="w">
+<div class="page"><img src="manifesto-1.jpg" alt="Magico Natale Gazzera 2026, pagina 1">
+<a class="hs" href="https://commercianti.github.io/favolanataleasso/" target="_blank" rel="noopener" aria-label="Le favole di Asso (My Biblio)" data-label="Le favole di Asso (My Biblio)" style="left:21.57%;top:59.90%;width:9.34%;height:6.35%"></a>
+<a class="hs" href="https://padlet.com/mybibliogazzera/asso_crea_favola" target="_blank" rel="noopener" aria-label="Pubblica la tua favola" data-label="Pubblica la tua favola" style="left:22.49%;top:70.25%;width:9.90%;height:6.50%"></a>
+<a class="hs" href="https://gazzeraviva.vercel.app" target="_blank" rel="noopener" aria-label="Webapp Gazzera Viva" data-label="Webapp Gazzera Viva" style="left:55.59%;top:62.70%;width:8.91%;height:6.30%"></a>
+<a class="hs" href="https://padlet.com/mybibliogazzera/concorso-fotografico-s025qau5g6kvwgdgr993" target="_blank" rel="noopener" aria-label="Concorso fotografico" data-label="Concorso fotografico" style="left:86.14%;top:62.60%;width:9.19%;height:6.40%"></a>
+</div>
+<div class="page"><img src="manifesto-2.jpg" alt="Magico Natale Gazzera 2026, pagina 2">
+<a class="hs" href="https://magiconatale.vercel.app/" target="_blank" rel="noopener" aria-label="Il presepe 3D della Villa Pozzi" data-label="Il presepe 3D della Villa Pozzi" style="left:84.16%;top:5.10%;width:8.91%;height:6.20%"></a>
+<a class="hs" href="https://commercianti.github.io/kitasso/" target="_blank" rel="noopener" aria-label="Kit regalo: crea la tua mascotte" data-label="Kit regalo: crea la tua mascotte" style="left:84.16%;top:28.40%;width:9.26%;height:6.55%"></a>
+<a class="hs" href="https://wa.me/393518731413?text=Buongiorno%20vorrei%20prenotare%20i%20laboratori%20di%20Natale" target="_blank" rel="noopener" aria-label="Prenota i laboratori di Natale" data-label="Prenota i laboratori di Natale" style="left:82.74%;top:66.10%;width:8.20%;height:5.80%"></a>
+</div>
+</main>
+<script>
+var b=document.getElementById("t"),w=document.getElementById("w");
+b.addEventListener("click",function(){var on=w.classList.toggle("show");b.setAttribute("aria-pressed",on);b.textContent=on?"Nascondi i QR":"Mostra i QR"});
+</script>
+</body>
+</html>
